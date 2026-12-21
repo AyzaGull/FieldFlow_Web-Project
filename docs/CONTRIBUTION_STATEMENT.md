@@ -1,24 +1,19 @@
-# FieldFlow — Contribution Statement (one page)
+# FieldFlow — Team contribution statement
 
-*Team:* _________ &nbsp;&nbsp; *Course:* DI-322 Web Technologies &nbsp;&nbsp; *Project 3 — Field Force Scheduling and Tracking* &nbsp;&nbsp; *Repository:* _________
+DI-322 Web Technologies · Project 3 · December 2026
 
-**Fill in honestly. It must agree with `git shortlog -sn --all`, and each person will be questioned on exactly what is written next to their name.**
+| Student | Roll number | Contribution |
+| --- | --- | ---: |
+| Ayza Gull | BITF24M531 | 25% |
+| Bisma | BITF24M535 | 25% |
+| Amna Naseem | BITF24M536 | 25% |
+| Dania Maryam | BITF24M537 | 25% |
+| **Total** | | **100%** |
 
-| Student (name, roll no., percentage) | Module / parts built | Main files / folders | Own work vs AI-generated and then understood (be specific) | Commits |
-|---|---|---|---|---|
-| | **Module 1** — authentication, JWT, password hashing, user management, login/profile/staff screens | `Modules/Auth`, `features/auth`, `features/users`, `core/auth` | | |
-| | **Module 2** — customers and sites, search/filter, map picker | `Modules/Customers`, `features/customers`, `features/sites` | | |
-| | **Module 3** — jobs, assignment with concurrency control, day/week schedule, dashboard, live map | `Modules/Jobs`, `features/jobs`, `schedule`, `dashboard`, `map` | | |
-| | **Module 4** — field app, start/complete/fail, photos, signature, duty, location pings, offline outbox, retention | `Modules/Field`, `features/field`, `layout/field-shell` | | |
+The team reports an equal share of the overall project for each of its four members. These percentages represent project contributions across the team. They do not measure the number of commits or lines of code.
 
-**Shared work** (architecture, database schema, API contract, design system, integration, documentation, diagrams): who did what, and how it was divided.
+FieldFlow covers authentication and staff management, customer and site records, job planning and dispatch, and field reporting with offline submission and on-duty location sharing.
 
-_________________________________________________________________________________
+The project uses a supplied starter and AI-assisted implementation, testing and documentation. The included Git bundle records the available local revisions under Codex. It does not establish individual student authorship.
 
-**Total contribution** ______ % (must sum to 100%)
-
-**AI disclosure** The supplied starter and AI-generated integration are part of this project. Describe which features were generated, what each person independently wrote, reviewed, ran or changed, and how results were verified. Do not attribute generated commits to students.
-
-_________________________________________________________________________________
-
-**Signatures and date** ______________________________________________
+Repository archive — `FieldFlow.bundle`

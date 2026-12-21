@@ -150,7 +150,7 @@ Not built (written up as next-month work): queueing Start/Fail, background sync 
 | 3 | Git repository, history intact | `docs/GIT_WORKFLOW.md` — one repo, each student commits their module on a branch under their own name |
 | 4 | README that runs on a clean machine | root `README.md` (prerequisites, DB creation, run backend, run frontend, accounts, troubleshooting) |
 | 5 | Live Swagger | served at `/swagger` by the API itself (Swashbuckle); never hand-written |
-| 6 | One-page contribution statement | `docs/CONTRIBUTION_STATEMENT.md` (template; the team fills it honestly at the end) |
+| 6 | One-page contribution statement | `docs/CONTRIBUTION_STATEMENT.md` and `docs/Contribution_Statement.pdf` |
 | 7 | 5–10 min demonstration | `docs/DEMO_SCRIPT.md` (timed script, who shows what, phone setup) |
 
 ## 8. Running on a phone for the demo

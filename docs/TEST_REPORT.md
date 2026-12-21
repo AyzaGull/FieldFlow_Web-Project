@@ -22,7 +22,7 @@ The tests used local, disposable databases and synthetic seed accounts. The brow
 
 - RAN – clean source extraction, Node launcher, automatic npm ci, .NET build, both health checks, Swagger UI title, 50 live routes, 85 HTTP checks, concurrent requests, Chromium workflow, six unit tests and both Angular builds passed.
 - RAN – the first shutdown produced an esbuild message after the application stopped. The launcher now requests SIGINT. A repeat launch, proxy probe and shutdown completed without that error.
-- RAN – rendered the eight-page specification and one-page form and verified 25 editable PDF fields.
+- RAN – checked the nine-page specification including its cover, and the one-page statement with four equal shares.
 - NOT RUN – the Windows CMD wrapper and a native Windows installation. The launcher itself ran on Linux.
 
 ## Acceptance evidence

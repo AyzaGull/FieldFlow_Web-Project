@@ -1,5 +1,13 @@
 # FieldFlow • DI-322 Web Technologies
 
+| Student | Roll number | Contribution |
+| --- | --- | ---: |
+| Ayza Gull | BITF24M531 | 25% |
+| Bisma | BITF24M535 | 25% |
+| Amna Naseem | BITF24M536 | 25% |
+| Dania Maryam | BITF24M537 | 25% |
+| **Total** | | **100%** |
+
 ## Run the application
 
 1. Extract the entire folder. Install the prerequisites in [README.md](README.md). Start MySQL.
@@ -18,9 +26,5 @@ Use separate browser profiles for the two roles. The administrator signs in with
 | Git history | FieldFlow.bundle at the ZIP project root. Restore it using [Git instructions](docs/GIT_WORKFLOW.md). It contains only the available local commits. |
 | Setup and troubleshooting | [README](README.md) |
 | API | [Live Swagger](http://localhost:5080/swagger), [offline JSON](docs/swagger.json), [contracts](docs/API_CONTRACTS.md) |
-| Team record | [Fillable form](docs/Contribution_Statement.pdf) or [Markdown template](docs/CONTRIBUTION_STATEMENT.md) |
+| Team record | [Contribution statement](docs/Contribution_Statement.pdf) or [Markdown copy](docs/CONTRIBUTION_STATEMENT.md) |
 | Demonstration | [Five-minute script](docs/DEMO_SCRIPT.md), [viva guide](docs/VIVA_GUIDE.md), [test evidence](docs/TEST_REPORT.md) |
-
-## Before handing in
-
-Fill in the contribution form with the actual team, roll numbers, percentages, work, commit IDs, signatures and repository link. Save your filled copy. Preserve your original student repository and history if one exists. Test the phone over trusted HTTPS before presenting. The source archive does not publish a repository or submit anything to the course portal.

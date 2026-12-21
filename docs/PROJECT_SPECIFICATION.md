@@ -1,7 +1,16 @@
 # FieldFlow — Field Force Scheduling and Tracking
+
+| Student | Roll number | Contribution |
+| --- | --- | ---: |
+| Ayza Gull | BITF24M531 | 25% |
+| Bisma | BITF24M535 | 25% |
+| Amna Naseem | BITF24M536 | 25% |
+| Dania Maryam | BITF24M537 | 25% |
+| **Total** | | **100%** |
+
 ## Specification document (DI-322 Web Technologies, Project 3)
 
-**Submission details** are recorded on the [team contribution form](Contribution_Statement.pdf).
+**Submission details** are recorded on the [team contribution statement](Contribution_Statement.pdf).
 
 > This document describes the system that was designed first and built second. Where the build differs from this text, the difference is listed in section 14.
 
