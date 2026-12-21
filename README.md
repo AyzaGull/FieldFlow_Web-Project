@@ -24,6 +24,10 @@ mysql -u root -p < database/create_app_user.sql
 
 The scripts create fieldflow, add six users and fourteen jobs, and grant four data permissions to fieldflow_app on localhost. The sample uses fieldflow_pass. Both the password and the signing key are development examples. The seed uses the MySQL session date, so keep it aligned with Asia/Karachi. Seed images ship under backend/FieldFlow.API/storage/seed.
 
+## Quick launch after database setup
+
+Double-click Start-FieldFlow.cmd on Windows or run `node start.mjs` from the project root. This builds the API, installs missing frontend dependencies, starts both servers and checks connectivity. Open http://localhost:4200 after the ready message. If you use this launcher, skip sections 2 and 3. See [START_HERE.md](START_HERE.md) for the submission index.
+
 ## 2. Start the API
 
 ```sh

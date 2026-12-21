@@ -10,3 +10,4 @@ obj/
 appsettings.Local.json
 backend/FieldFlow.API/storage/jobs/
 .DS_Store
+/FieldFlow.bundle

@@ -14,7 +14,7 @@ function stop(code) {
   if (stopping) return;
   stopping = true;
   process.exitCode = code;
-  for (const child of children) child.kill();
+  for (const child of children) child.kill('SIGINT');
 }
 for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => stop(0));
 

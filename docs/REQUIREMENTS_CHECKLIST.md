@@ -3,16 +3,16 @@ See [TEST_REPORT.md](TEST_REPORT.md) for executed checks and remaining work. Thi
 # FieldFlow — Teacher's Requirements Checklist (traceability)
 
 Source: *DI-322 Semester Projects and Specs — Project 3.* Every line of the teacher's specification is listed, with the module that delivers it and how to verify it.
-Status column is filled by the integrator (PASS / FAIL / NOT RUN + evidence).
+The status column records verified stack checks. Sections B–H map requirements to implementation. See TEST_REPORT.md for coverage and checks still requiring real devices.
 
 ## A. Mandatory stack
 | Requirement | Delivered by | Verify | Status |
 |---|---|---|---|
-| Angular frontend | kernel + all modules | `ng build` | |
-| .NET Core (C#) backend | kernel + all modules | `dotnet build` | |
-| Dapper for all data access | all backend modules | grep: no EF/ADO command code; repositories use Dapper | |
-| MySQL | `database/` | scripts run on MySQL 8 | |
-| Swagger served by the app | shared (`/swagger`) | open `/swagger`, all 50 endpoints, Authorize | |
+| Angular frontend | kernel + all modules | `ng build` | PASS · development and production |
+| .NET Core (C#) backend | kernel + all modules | `dotnet build` | PASS · 0 errors and 0 warnings |
+| Dapper for all data access | all backend modules | grep: no EF/ADO command code; repositories use Dapper | PASS · Dapper repositories and no EF package |
+| MySQL | `database/` | scripts run on MySQL 8 | PASS · 8.0.46 with all three scripts |
+| Swagger served by the app | shared (`/swagger`) | open `/swagger`, all 50 endpoints, Authorize | PASS · Swagger UI and 50 matching operations |
 
 ## B. Data model (minimum entities)
 | Entity | Table | Module |
@@ -62,7 +62,7 @@ Status column is filled by the integrator (PASS / FAIL / NOT RUN + evidence).
 | Destructive actions confirm; saves confirm | `ConfirmService`, `NotificationService` | click delete / save everywhere |
 | Client validation + server errors on the right field | reactive forms + `applyServerErrors` | submit a duplicate customer name |
 | Consistent visual language | tokens, shared chips/buttons (DESIGN_GUIDE) | grep for hard-coded colours; eyeball |
-| Readable: contrast, text size, tap targets | tokens ≥ 4.5:1, 16–17 px, 48 px | |
+| Readable: contrast, text size, tap targets | tokens ≥ 4.5:1, 16–17 px, 48 px | NOT RUN · full accessibility audit |
 
 ## F. Required API surface
 | Requirement | Endpoints |
@@ -81,7 +81,7 @@ Status column is filled by the integrator (PASS / FAIL / NOT RUN + evidence).
 |---|---|
 | Scope and out-of-scope | PROJECT_SPECIFICATION §3–4 |
 | Data model + job state diagram | §6, §7 |
-| Screen list (one-line purpose) + wireframes of main screens | §9, `docs/WIREFRAMES.md` |
+| Screen list (one-line purpose) + wireframes of main screens | §11, `docs/WIREFRAMES.md` |
 | Privacy answer | §8 |
 | What to build next with another month | §12 |
 

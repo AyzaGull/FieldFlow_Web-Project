@@ -1,7 +1,7 @@
 # FieldFlow — Field Force Scheduling and Tracking
 ## Specification document (DI-322 Web Technologies, Project 3)
 
-*Team:* ______________________ &nbsp; *Submitted:* 22 December 2026 &nbsp; *Repository:* ______________________
+**Submission details** are recorded on the [team contribution form](Contribution_Statement.pdf).
 
 > This document describes the system that was designed first and built second. Where the build differs from this text, the difference is listed in section 14.
 
@@ -19,7 +19,7 @@ FieldFlow is a web application for a company that sends staff (engineers, inspec
 * Login with roles and a landing page per role; staff accounts (create, edit, deactivate, reset password, profile).
 * Customers and their sites (address + map coordinates), with search and filters.
 * Jobs: title, description, site, date, time window, priority; create, edit, delete (before work starts), assign, re-assign, unassign.
-* Job status flow Created → Assigned → Started → Completed, or Failed (reason required), enforced by the server, with a permanent status history.
+* Job status flow Created → Assigned → Started → Completed, or Failed (reason required), enforced by the server, with a status history retained for the life of the job.
 * Office views: dashboard, day schedule, week schedule, job list, live map.
 * Field views: today's jobs in working order, job details, start / complete / fail, report with notes + photos + on-screen signature, duty on/off, location pings, offline handling for reports.
 * One Angular app, one ASP.NET Core API (Dapper), one MySQL database; Swagger documentation served live.
@@ -29,7 +29,7 @@ Skills matching, route optimisation, billing/invoicing, customer portal, notific
 
 ## 5. Assumptions
 1. One company, one time zone (`Asia/Karachi`, configurable). Job dates and windows are business-local; all other timestamps are UTC.
-2. A job belongs to exactly one staff member on one date (teacher's rule). Failed and Completed jobs are final; a repeat visit is a new job.
+2. An assigned job belongs to exactly one staff member on one date (teacher's rule). Failed and Completed jobs are final; a repeat visit is a new job.
 3. Staff use a modern phone browser (Chrome/Safari) with GPS and camera; geolocation needs HTTPS (or localhost).
 4. A planner may do everything a planner needs but cannot manage user accounts; only an administrator can.
 5. "Overdue" means not finished and (dated before today, or dated today with the window already ended).
@@ -78,7 +78,7 @@ Nineteen screens listed with their purpose in `docs/WIREFRAMES.md`, which also c
 4. Push notifications ("new job assigned"), and real-time map/dashboard via SignalR instead of polling.
 5. Geocoding (address → coordinates) and arrival detection with geofences.
 6. Photo thumbnails, report PDF export for the customer, audit log screen.
-7. Automated tests (service unit tests, API integration tests with a test database, Angular component tests) and a CI pipeline.
+7. Expand existing tests with service and Angular component coverage and run the suite in CI.
 8. Container-based deployment and an S3-compatible file store.
 
 ## 13. Architecture summary

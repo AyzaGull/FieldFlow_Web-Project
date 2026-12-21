@@ -1,14 +1,19 @@
 # One repository and four branches
 
-The ZIP is a source snapshot. If your team already has a repository, unpack into a separate directory and review the differences before importing. For a new repository, run the following in the extracted project.
+## Recover the supplied local history
+
+The submission ZIP includes a Git bundle alongside README.md. Run these commands in the extracted folder to restore the local history in a separate directory.
 
 ```sh
-git init -b main
-git add .
-git commit -m "Import FieldFlow baseline with AI assistance"
-git remote add origin YOUR_PRIVATE_REPOSITORY_URL
-git push -u origin main
+git clone -b main FieldFlow.bundle ../FieldFlow-history
+cd ../FieldFlow-history
+git log --oneline --decorate
+git tag --list
 ```
+
+The bundle records the available AI-assisted revisions. It cannot reconstruct student work from before the source ZIP. If the team already has a repository, review and integrate the source changes there without replacing its history. Keep the existing remote and actual student commits. The bundle is an export and is excluded from its own contents.
+
+## Team workflow
 
 Use one short-lived branch per area. Each student uses their own Git identity, creates their branch from updated main, and commits only work they actually performed.
 
@@ -34,7 +39,7 @@ git push -u origin module/4-field
 
 Review one pull request per branch. Verify the API contracts and run the integration suite on a disposable database after merging. Retain individual authorship. Use `git shortlog -sn --all` and the actual diffs to complete the contribution statement. Do not manufacture past commits.
 
-After the team approves the final revision, tag it once from main.
+The delivered local snapshot already has the v1.0-submission tag. For an independent team repository, check existing tags first. If the tag is absent, tag the approved submission commit once from main.
 
 ```sh
 git tag -a v1.0-submission -m "DI-322 FieldFlow submission"
