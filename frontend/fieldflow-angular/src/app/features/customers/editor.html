@@ -1,0 +1,28 @@
+<div class="ff-editor ff-stack">
+  <a routerLink="/office/customers">← Customers</a>
+  <h1>{{ id ? 'Edit' : 'Add' }} customer</h1>
+  <ff-state [loading]="loading()" [error]="error()" (retry)="reload()"
+    ><form class="ff-stack ff-card" [formGroup]="form" (ngSubmit)="submit()">
+      <div class="ff-form-grid">
+        <ff-input [group]="form" name="name" label="Customer name *" type="text" /><ff-input
+          [group]="form"
+          name="contactName"
+          label="Contact person"
+          type="text"
+        /><ff-input [group]="form" name="phone" label="Phone" type="tel" /><ff-input
+          [group]="form"
+          name="email"
+          label="Email"
+          type="email"
+        /><ff-input [group]="form" name="notes" label="Notes" type="textarea" />
+      </div>
+      @if (banner()) {
+        <p role="alert">{{ banner() }}</p>
+      }
+      <div class="ff-form-actions">
+        <a mat-button routerLink="/office/customers">Cancel</a
+        ><button mat-flat-button [disabled]="saving()">Save customer</button>
+      </div>
+    </form></ff-state
+  >
+</div>

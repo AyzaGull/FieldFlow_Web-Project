@@ -1,0 +1,43 @@
+digraph FieldFlow {
+  rankdir=TB; compound=true; fontname="Helvetica"; nodesep=0.35; ranksep=0.55;
+  node [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled", fillcolor="#ffffff", color="#5b6472"];
+  edge [fontname="Helvetica", fontsize=10, color="#34506f"];
+  labelloc=t; label="FieldFlow — System Architecture"; fontsize=18;
+
+  subgraph cluster_users { label="Users"; style="rounded"; color="#b9c2d0"; fontsize=12;
+    office [label="Planner / Administrator\n(desktop browser)", fillcolor="#e3edfb"];
+    field  [label="Field staff\n(phone browser, GPS + camera)", fillcolor="#def4e5"];
+  }
+
+  subgraph cluster_ng { label="ONE Angular 22 app  (static files, lazy-loaded features)"; style="rounded,filled"; fillcolor="#f4f6fa"; color="#005cbb"; fontsize=12;
+    shells [label="Layout shells\nOfficeShell · FieldShell", fillcolor="#ffffff"];
+    f1 [label="M1  auth · users", fillcolor="#fff1d6"];
+    f2 [label="M2  customers · sites", fillcolor="#fde6e7"];
+    f3 [label="M3  jobs · schedule ·\ndashboard · live map", fillcolor="#e3edfb"];
+    f4 [label="M4  field jobs · report ·\nduty · outbox (IndexedDB)", fillcolor="#def4e5"];
+    core [label="core: ApiClient · typed *.api.ts · AuthStore ·\nauth + error interceptors · guards · models", fillcolor="#ffffff"];
+    shared [label="shared: ff-state · chips · ff-map (Leaflet) ·\nffAuthImage · design tokens", fillcolor="#ffffff"];
+  }
+
+  subgraph cluster_api { label="ONE ASP.NET Core 10 Web API  (/swagger)"; style="rounded,filled"; fillcolor="#f4f6fa"; color="#005cbb"; fontsize=12;
+    mw [label="Pipeline: ErrorHandlingMiddleware → CORS → JWT auth\n(fallback: authenticated) → role authorization", fillcolor="#ffffff"];
+    ctl [label="Controllers (per module)\n+ ApiResponse envelope", fillcolor="#ffffff"];
+    svc [label="Services\nbusiness rules · AppExceptions", fillcolor="#ffffff"];
+    repo [label="Repositories\nDapper · parameterised SQL", fillcolor="#ffffff"];
+    kernel [label="Shared kernel\nJobTransitions (state machine + history) · JobSql ·\nICompanyClock · IFileStorage", fillcolor="#fff1d6"];
+    bg [label="LocationRetentionService\n(hosted service, daily)", fillcolor="#ffffff"];
+  }
+
+  db [label="MySQL 8\nusers · customers · sites · jobs ·\njob_status_history · job_reports · report_files ·\nduty_sessions · location_pings", shape=cylinder, fillcolor="#e6edf7"];
+  fs [label="storage/ folder\nphotos + signatures\n(outside wwwroot)", shape=folder, fillcolor="#e6edf7"];
+  osm [label="OpenStreetMap tile servers\n(public, no API key)", shape=box, style="rounded,dashed", fillcolor="#ffffff"];
+
+  office -> shells; field -> shells;
+  shells -> f1; shells -> f2; shells -> f3; shells -> f4;
+  f1 -> core; f2 -> core; f3 -> core; f4 -> core; f3 -> shared; f2 -> shared; f4 -> shared;
+  core -> mw [label="HTTPS + JSON\nBearer JWT", lhead=cluster_api, ltail=cluster_ng, penwidth=2];
+  mw -> ctl -> svc -> repo; svc -> kernel [style=dashed];
+  repo -> db [label="Dapper / MySqlConnector"]; kernel -> db;
+  svc -> fs [label="save / read files"]; bg -> db [label="delete old pings"];
+  shared -> osm [label="map tiles (browser → OSM)", style=dashed, constraint=false];
+}

@@ -1,0 +1,82 @@
+<div class="ff-page ff-stack">
+  <div class="ff-split">
+    <h1>Sites</h1>
+    <a mat-flat-button routerLink="new">+ Add site</a>
+  </div>
+  <form [formGroup]="form" class="ff-toolbar ff-card">
+    <label class="ff-grow"
+      >Search<input type="search" formControlName="search" placeholder="Search sites" /></label
+    ><label
+      >Customer<select formControlName="customerId">
+        <option [ngValue]="null">All</option>
+        @for (item of customers(); track item.id) {
+          <option [ngValue]="item.id">{{ item.name }}</option>
+        }
+      </select>
+      @if (form.controls.customerId.invalid && form.controls.customerId.touched) {
+        <small role="alert">{{ describe(form.controls.customerId) }}</small>
+      }</label
+    ><label>City<input formControlName="city" /></label
+    ><label
+      >Sort by<select formControlName="sort">
+        <option value="name">Name ↑</option>
+        <option value="-name">Name ↓</option>
+        <option value="city">City ↑</option>
+        <option value="-city">City ↓</option>
+      </select>
+      @if (form.controls.sort.invalid && form.controls.sort.touched) {
+        <small role="alert">{{ describe(form.controls.sort) }}</small>
+      }</label
+    ><button mat-button type="button" (click)="clear()">Clear filters</button>
+  </form>
+  <ff-state
+    [loading]="loading()"
+    [error]="error()"
+    [empty]="!rows().length"
+    emptyTitle="No matching records"
+    emptyMessage="Try changing the filters or add a record."
+    (retry)="reload()"
+    ><a ffEmptyAction routerLink="new" mat-button>Add site</a>
+    <div class="ff-table-wrap">
+      <table mat-table [dataSource]="rows()">
+        <ng-container matColumnDef="Site"
+          ><th mat-header-cell *matHeaderCellDef>Site</th>
+          <td mat-cell *matCellDef="let r">
+            <strong>{{ r.name }}</strong>
+          </td></ng-container
+        ><ng-container matColumnDef="Customer"
+          ><th mat-header-cell *matHeaderCellDef>Customer</th>
+          <td mat-cell *matCellDef="let r">{{ r.customerName }}</td></ng-container
+        ><ng-container matColumnDef="Address"
+          ><th mat-header-cell *matHeaderCellDef>Address</th>
+          <td mat-cell *matCellDef="let r">{{ r.addressLine }}</td></ng-container
+        ><ng-container matColumnDef="City"
+          ><th mat-header-cell *matHeaderCellDef>City</th>
+          <td mat-cell *matCellDef="let r">{{ r.city }}</td></ng-container
+        ><ng-container matColumnDef="Actions"
+          ><th mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let r">
+            <div class="ff-actions" (click)="$event.stopPropagation()">
+              <a mat-button [routerLink]="[r.id, 'edit']">Edit</a
+              ><button mat-button class="ff-danger-text" (click)="remove(r)">Delete</button>
+            </div>
+          </td></ng-container
+        >
+        <tr mat-header-row *matHeaderRowDef="columns"></tr>
+        <tr
+          mat-row
+          class="ff-row-link"
+          *matRowDef="let row; columns: columns"
+          tabindex="0"
+          (keydown.enter)="open(row.id)"
+          (click)="open(row.id)"
+        ></tr>
+      </table></div></ff-state
+  ><mat-paginator
+    [length]="total()"
+    [pageIndex]="page - 1"
+    [pageSize]="size"
+    [pageSizeOptions]="[5, 10, 20, 50]"
+    (page)="page = $event.pageIndex + 1; size = $event.pageSize; reload()"
+  />
+</div>

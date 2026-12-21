@@ -1,0 +1,102 @@
+<div class="ff-page ff-stack">
+  <div class="ff-split">
+    <h1>Staff</h1>
+    <a mat-flat-button routerLink="new">+ Add staff member</a>
+  </div>
+  <form [formGroup]="form" class="ff-toolbar ff-card">
+    <label class="ff-grow"
+      >Search<input type="search" formControlName="search" placeholder="Search staff" /></label
+    ><label
+      >Role<select formControlName="role">
+        <option [ngValue]="null">All</option>
+        @for (item of roles; track item) {
+          <option [ngValue]="item">{{ item }}</option>
+        }
+      </select>
+      @if (form.controls.role.invalid && form.controls.role.touched) {
+        <small role="alert">{{ describe(form.controls.role) }}</small>
+      }</label
+    ><label
+      >Status<select formControlName="isActive">
+        <option [ngValue]="null">All</option>
+        <option [ngValue]="true">Active</option>
+        <option [ngValue]="false">Inactive</option>
+      </select>
+      @if (form.controls.isActive.invalid && form.controls.isActive.touched) {
+        <small role="alert">{{ describe(form.controls.isActive) }}</small>
+      }</label
+    ><button mat-button type="button" (click)="clear()">Clear filters</button>
+  </form>
+  <ff-state
+    [loading]="loading()"
+    [error]="error()"
+    [empty]="!rows().length"
+    emptyTitle="No matching records"
+    emptyMessage="Try changing the filters or add a record."
+    (retry)="reload()"
+    ><a ffEmptyAction routerLink="new" mat-button>Add staff member</a>
+    <div class="ff-table-wrap">
+      <table mat-table [dataSource]="rows()">
+        <ng-container matColumnDef="Name"
+          ><th mat-header-cell *matHeaderCellDef>Name</th>
+          <td mat-cell *matCellDef="let r">
+            <strong>{{ r.fullName }}</strong
+            ><br />{{ r.email }}
+          </td></ng-container
+        ><ng-container matColumnDef="Role"
+          ><th mat-header-cell *matHeaderCellDef>Role</th>
+          <td mat-cell *matCellDef="let r">{{ r.role }}</td></ng-container
+        ><ng-container matColumnDef="Status"
+          ><th mat-header-cell *matHeaderCellDef>Status</th>
+          <td mat-cell *matCellDef="let r">
+            <span
+              class="ff-chip"
+              [class.ff-status-completed]="r.isActive"
+              [class.ff-status-created]="!r.isActive"
+              >{{ r.isActive ? 'Active' : 'Inactive' }}</span
+            >
+          </td></ng-container
+        ><ng-container matColumnDef="Actions"
+          ><th mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let r">
+            <div class="ff-actions" (click)="$event.stopPropagation()">
+              <a mat-button [routerLink]="[r.id, 'edit']">Edit</a
+              ><button mat-button (click)="toggle(r)">{{ r.isActive ? 'Deactivate' : 'Activate' }}</button
+              ><button mat-button (click)="selected.set(r); reset.reset(); banner.set(''); modal.showModal()">
+                Reset password</button
+              ><button mat-button class="ff-danger-text" (click)="remove(r)">Delete</button>
+            </div>
+          </td></ng-container
+        >
+        <tr mat-header-row *matHeaderRowDef="columns"></tr>
+        <tr
+          mat-row
+          class="ff-row-link"
+          *matRowDef="let row; columns: columns"
+          tabindex="0"
+          (keydown.enter)="open(row.id)"
+          (click)="open(row.id)"
+        ></tr>
+      </table></div></ff-state
+  ><mat-paginator
+    [length]="total()"
+    [pageIndex]="page - 1"
+    [pageSize]="size"
+    [pageSizeOptions]="[5, 10, 20, 50]"
+    (page)="page = $event.pageIndex + 1; size = $event.pageSize; reload()"
+  />
+</div>
+<dialog #modal>
+  <form class="ff-stack" [formGroup]="reset" (ngSubmit)="resetPassword(modal)">
+    <h2>Reset password for {{ selected()?.fullName }}</h2>
+    <ff-input [group]="reset" name="newPassword" type="password" label="New password" />
+    <p>Use 8 or more characters with a letter and digit.</p>
+    @if (banner()) {
+      <p role="alert">{{ banner() }}</p>
+    }
+    <div class="ff-actions">
+      <button mat-button type="button" (click)="modal.close()">Cancel</button
+      ><button mat-flat-button>Reset password</button>
+    </div>
+  </form>
+</dialog>

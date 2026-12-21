@@ -1,0 +1,98 @@
+<ff-state [loading]="loading()" [error]="error()" (retry)="reload()">
+  @if (job(); as j) {
+    <div class="ff-page ff-stack">
+      <a routerLink="/office/jobs">← Jobs</a>
+      <div class="ff-split">
+        <h1>{{ j.title }}</h1>
+        <div class="ff-actions">
+          <ff-status-chip [status]="j.status" /><ff-priority-chip [priority]="j.priority" />
+        </div>
+      </div>
+      <div class="ff-card ff-split">
+        <div>
+          <strong>{{ j.assignedUserName || 'Unassigned' }}</strong>
+          <p>{{ date(j.jobDate) }} · {{ time(j.windowStart, j.windowEnd) }}</p>
+        </div>
+        @if (j.status === 'Assigned' || j.status === 'Created') {
+          <div class="ff-actions">
+            <button mat-flat-button (click)="dialog.showModal()">
+              {{ j.assignedUserId ? 'Reassign' : 'Assign' }}
+            </button>
+            @if (j.assignedUserId) {
+              <button mat-button (click)="remove(true)">Unassign</button>
+            }
+            <a mat-stroked-button routerLink="edit">Edit</a
+            ><button mat-button class="ff-danger-text" (click)="remove(false)">Delete</button>
+          </div>
+        }
+      </div>
+      <div class="ff-columns">
+        <div class="ff-stack">
+          <section class="ff-card ff-stack">
+            <h2>{{ j.customerName }}</h2>
+            <p>{{ j.siteName }} · {{ j.siteAddress }}</p>
+            <ff-map
+              height="220px"
+              [markers]="[{ id: j.id, lat: j.siteLatitude, lng: j.siteLongitude, popup: j.siteName }]"
+            />
+            <p>{{ j.siteContactName }} {{ j.siteContactPhone }}</p>
+            <p>{{ j.customerContactName }} {{ j.customerPhone }} {{ j.customerEmail }}</p>
+            @if (j.accessNotes) {
+              <p class="ff-note">{{ j.accessNotes }}</p>
+            }
+            <h3>Instructions</h3>
+            <p>{{ j.description || 'No instructions' }}</p>
+            @if (j.failureReason) {
+              <p class="danger">{{ j.failureReason }}</p>
+            }
+          </section>
+        </div>
+        <div class="ff-stack">
+          <section class="ff-card">
+            <h2>Status history</h2>
+            <ul>
+              @for (h of history(); track h.id) {
+                <li>
+                  <strong>{{ h.newStatus }}</strong> · {{ h.changedByName }}
+                  <p class="ff-muted">{{ stamp(h.changedAt) }}</p>
+                  <p>{{ h.note || h.assignedUserName }}</p>
+                </li>
+              }
+            </ul>
+          </section>
+          <section class="ff-card ff-stack">
+            <h2>Visit report</h2>
+            @if (report(); as r) {
+              <p>{{ r.submittedByName }} · {{ stamp(r.submittedAt) }}</p>
+              <p>{{ r.notes }}</p>
+              @for (photo of r.photos; track photo.id) {
+                <img [src]="photo.url | ffAuthImage | async" alt="Site photo" />
+              }
+              <h3>Customer signature</h3>
+              <img [src]="r.signature.url | ffAuthImage | async" alt="Customer signature" />
+            } @else {
+              <p class="ff-muted">No report yet</p>
+            }
+          </section>
+        </div>
+      </div>
+    </div>
+  }
+</ff-state>
+<dialog #dialog>
+  <div class="ff-stack">
+    <h2>Assign job</h2>
+    <label
+      >Field staff<select [formControl]="assignee">
+        <option [ngValue]="null">Choose a person</option>
+        @for (w of staff(); track w.id) {
+          <option [ngValue]="w.id" [disabled]="w.id === job()?.assignedUserId">{{ w.fullName }}</option>
+        }
+      </select></label
+    >
+    <div class="ff-actions">
+      <button mat-button (click)="dialog.close()">Cancel</button
+      ><button mat-flat-button [disabled]="assignee.invalid" (click)="assign()">Assign</button>
+    </div>
+  </div>
+</dialog>

@@ -1,0 +1,25 @@
+sequenceDiagram
+    autonumber
+    actor S as Field staff (phone)
+    participant UI as Angular report page
+    participant OB as Outbox (IndexedDB)
+    participant API as POST /api/field/jobs/{id}/complete
+    participant DB as MySQL + storage
+    S->>UI: Submit report (notes, photos, signature)
+    UI->>UI: shrink photos, create clientSubmissionId (GUID)
+    UI->>OB: save whole report FIRST
+    UI->>API: send multipart
+    alt network available
+        API->>DB: save files, then ONE transaction: report + files + job -> Completed + history
+        API-->>UI: 201 JobReport
+        UI->>OB: remove item
+        UI-->>S: "Report submitted"
+    else offline / timeout
+        API--xUI: NETWORK_ERROR
+        UI-->>S: "Saved on this phone - not sent yet" (job shows Waiting to send, NOT Completed)
+        Note over UI,OB: retry on 'online' event, app start, every 60 s, or Send now
+        UI->>API: resend SAME clientSubmissionId
+        API->>DB: already stored? return it, else store once
+        API-->>UI: 200/201 JobReport
+        UI->>OB: remove item
+    end

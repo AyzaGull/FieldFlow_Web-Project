@@ -1,0 +1,21 @@
+digraph JobState {
+  rankdir=LR; fontname="Helvetica"; nodesep=0.7; ranksep=0.9;
+  labelloc=t; label="FieldFlow — Job status flow (enforced by the API: JobStatusRules + JobTransitions)"; fontsize=16;
+  node [fontname="Helvetica", fontsize=12, shape=box, style="rounded,filled", penwidth=1.5, margin="0.25,0.15"];
+  edge [fontname="Helvetica", fontsize=10, color="#34506f", fontcolor="#1b1f27"];
+  start [shape=circle, label="", width=0.25, style=filled, fillcolor="#1b1f27"];
+  Created   [fillcolor="#eceff3", color="#4a5563"];
+  Assigned  [fillcolor="#e3edfb", color="#00479a"];
+  Started   [fillcolor="#fff1d6", color="#7a4f00"];
+  Completed [fillcolor="#def4e5", color="#1b6b3a", peripheries=2];
+  Failed    [fillcolor="#fde6e7", color="#a4262c", peripheries=2];
+  start -> Created   [label="planner creates"];
+  start -> Assigned  [label="created with\nassignee", style=dashed];
+  Created  -> Assigned  [label="assign\n(planner)"];
+  Assigned -> Assigned  [label="re-assign\n(planner)"];
+  Assigned -> Created   [label="unassign\n(planner)", constraint=false];
+  Assigned -> Started   [label="start\n(assigned field staff)"];
+  Started  -> Completed [label="complete + report\n(assigned field staff)"];
+  Assigned -> Failed    [label="fail + reason\n(assigned field staff)"];
+  Started  -> Failed    [label="fail + reason\n(assigned field staff)"];
+}

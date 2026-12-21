@@ -1,0 +1,36 @@
+/* FieldFlow design tokens (DESIGN_GUIDE.md section 2). FROZEN: use var(--ff-*) in every component; never hard-code a colour. */
+:root {
+  --ff-primary: #005cbb;
+  --ff-primary-contrast: #ffffff;
+  --ff-nav-bg: #0f2a4a;
+  --ff-nav-accent: #6fb1ff;
+
+  --ff-bg: #f4f6fa;
+  --ff-surface: #ffffff;
+  --ff-border: #dde2ea;
+  --ff-border-strong: #b9c2d0;
+  --ff-text: #1b1f27;
+  --ff-text-muted: #5b6472;
+  --ff-danger: #b3261e;
+  --ff-success: #1b6b3a;
+
+  /* Job status colours: text on tinted background, all >= 4.5:1 contrast */
+  --ff-status-created: #4a5563;   --ff-status-created-bg: #eceff3;
+  --ff-status-assigned: #00479a;  --ff-status-assigned-bg: #e3edfb;
+  --ff-status-started: #7a4f00;   --ff-status-started-bg: #fff1d6;
+  --ff-status-completed: #1b6b3a; --ff-status-completed-bg: #def4e5;
+  --ff-status-failed: #a4262c;    --ff-status-failed-bg: #fde6e7;
+
+  /* Priority colours */
+  --ff-priority-low: #4a5563;     --ff-priority-low-bg: #eceff3;
+  --ff-priority-normal: #2f4f80;  --ff-priority-normal-bg: #e6edf7;
+  --ff-priority-high: #9a4a05;    --ff-priority-high-bg: #ffe9d2;
+  --ff-priority-urgent: #a31d17;  --ff-priority-urgent-bg: #fde0de;
+
+  --ff-radius: 12px;
+  --ff-radius-sm: 8px;
+  --ff-shadow-sm: 0 1px 2px rgba(15, 42, 74, 0.06);
+  --ff-shadow-md: 0 4px 16px rgba(15, 42, 74, 0.1);
+  --ff-space: 8px;
+  --ff-touch: 48px;               /* minimum tap target */
+}

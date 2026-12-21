@@ -1,0 +1,115 @@
+<div class="ff-page ff-stack">
+  <div class="ff-split">
+    <h1>Jobs</h1>
+    <a mat-flat-button routerLink="new">+ Add job</a>
+  </div>
+  <form [formGroup]="form" class="ff-toolbar ff-card">
+    <label class="ff-grow"
+      >Search<input type="search" formControlName="search" placeholder="Search jobs" /></label
+    ><label>From<input type="date" formControlName="dateFrom" /></label
+    ><label>To<input type="date" formControlName="dateTo" /></label
+    ><label
+      >Status<select formControlName="status">
+        <option [ngValue]="null">All</option>
+        @for (item of statuses; track item) {
+          <option [ngValue]="item">{{ item }}</option>
+        }
+      </select>
+      @if (form.controls.status.invalid && form.controls.status.touched) {
+        <small role="alert">{{ describe(form.controls.status) }}</small>
+      }</label
+    ><label
+      >Priority<select formControlName="priority">
+        <option [ngValue]="null">All</option>
+        @for (item of priorities; track item) {
+          <option [ngValue]="item">{{ item }}</option>
+        }
+      </select>
+      @if (form.controls.priority.invalid && form.controls.priority.touched) {
+        <small role="alert">{{ describe(form.controls.priority) }}</small>
+      }</label
+    ><label
+      >Staff<select formControlName="assignedUserId">
+        <option [ngValue]="null">All</option>
+        @for (item of staff(); track item.id) {
+          <option [ngValue]="item.id">{{ item.fullName }}</option>
+        }
+      </select>
+      @if (form.controls.assignedUserId.invalid && form.controls.assignedUserId.touched) {
+        <small role="alert">{{ describe(form.controls.assignedUserId) }}</small>
+      }</label
+    ><label class="ff-check"><input type="checkbox" formControlName="unassigned" />Unassigned</label
+    ><label class="ff-check"><input type="checkbox" formControlName="overdue" />Overdue</label
+    ><label
+      >Sort by<select formControlName="sort">
+        <option value="jobDate">Job date ↑</option>
+        <option value="-jobDate">Job date ↓</option>
+        <option value="priority">Priority ↑</option>
+        <option value="-priority">Priority ↓</option>
+        <option value="status">Status ↑</option>
+        <option value="title">Title ↑</option>
+      </select>
+      @if (form.controls.sort.invalid && form.controls.sort.touched) {
+        <small role="alert">{{ describe(form.controls.sort) }}</small>
+      }</label
+    ><button mat-button type="button" (click)="clear()">Clear filters</button>
+  </form>
+  <ff-state
+    [loading]="loading()"
+    [error]="error()"
+    [empty]="!rows().length"
+    emptyTitle="No matching records"
+    emptyMessage="Try changing the filters or add a record."
+    (retry)="reload()"
+    ><a ffEmptyAction routerLink="new" mat-button>Add job</a>
+    <div class="ff-table-wrap">
+      <table mat-table [dataSource]="rows()">
+        <ng-container matColumnDef="Job"
+          ><th mat-header-cell *matHeaderCellDef>Job</th>
+          <td mat-cell *matCellDef="let r">
+            <strong>{{ r.title }}</strong
+            ><br />{{ r.siteName }}
+          </td></ng-container
+        ><ng-container matColumnDef="Date"
+          ><th mat-header-cell *matHeaderCellDef>Date</th>
+          <td mat-cell *matCellDef="let r">
+            {{ r.jobDate }}<br />{{ r.windowStart }}–{{ r.windowEnd }}
+          </td></ng-container
+        ><ng-container matColumnDef="Staff"
+          ><th mat-header-cell *matHeaderCellDef>Staff</th>
+          <td mat-cell *matCellDef="let r">{{ r.assignedUserName || 'Unassigned' }}</td></ng-container
+        ><ng-container matColumnDef="Status"
+          ><th mat-header-cell *matHeaderCellDef>Status</th>
+          <td mat-cell *matCellDef="let r"><ff-status-chip [status]="r.status" /></td></ng-container
+        ><ng-container matColumnDef="Priority"
+          ><th mat-header-cell *matHeaderCellDef>Priority</th>
+          <td mat-cell *matCellDef="let r"><ff-priority-chip [priority]="r.priority" /></td></ng-container
+        ><ng-container matColumnDef="Actions"
+          ><th mat-header-cell *matHeaderCellDef>Actions</th>
+          <td mat-cell *matCellDef="let r">
+            @if (r.status === 'Created' || r.status === 'Assigned') {
+              <div class="ff-actions" (click)="$event.stopPropagation()">
+                <a mat-button [routerLink]="[r.id, 'edit']">Edit</a
+                ><button mat-button class="ff-danger-text" (click)="remove(r)">Delete</button>
+              </div>
+            }
+          </td></ng-container
+        >
+        <tr mat-header-row *matHeaderRowDef="columns"></tr>
+        <tr
+          mat-row
+          class="ff-row-link"
+          *matRowDef="let row; columns: columns"
+          tabindex="0"
+          (keydown.enter)="open(row.id)"
+          (click)="open(row.id)"
+        ></tr>
+      </table></div></ff-state
+  ><mat-paginator
+    [length]="total()"
+    [pageIndex]="page - 1"
+    [pageSize]="size"
+    [pageSizeOptions]="[5, 10, 20, 50]"
+    (page)="page = $event.pageIndex + 1; size = $event.pageSize; reload()"
+  />
+</div>

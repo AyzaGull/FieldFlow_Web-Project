@@ -1,0 +1,105 @@
+<div class="ff-stack ff-page">
+  <div class="ff-split">
+    <h1>Schedule</h1>
+    <div class="ff-actions">
+      <a
+        mat-stroked-button
+        routerLink="/office/schedule/day"
+        [queryParams]="{ date: current() }"
+        [disabled]="!week"
+        >Day</a
+      ><a
+        mat-stroked-button
+        routerLink="/office/schedule/week"
+        [queryParams]="{ date: current() }"
+        [disabled]="week"
+        >Week</a
+      ><a mat-flat-button routerLink="/office/jobs/new">+ New job</a>
+    </div>
+  </div>
+  @if (current()) {
+    <div class="ff-inline">
+      <button mat-stroked-button aria-label="Previous" (click)="reload(add(current(), week ? -7 : -1))">
+        ‹</button
+      ><button mat-button (click)="today()">Today</button
+      ><button mat-stroked-button aria-label="Next" (click)="reload(add(current(), week ? 7 : 1))">›</button
+      ><input
+        aria-label="Schedule date"
+        type="date"
+        #picker
+        [value]="current()"
+        (change)="reload(picker.value)"
+      /><strong>{{ week ? 'Week of ' + date(days()?.weekStart || current()) : date(current()) }}</strong>
+    </div>
+  }
+  <ff-state [loading]="loading()" [error]="error()" (retry)="today(current())">
+    @if (day(); as d) {
+      <div class="ff-stack">
+        <section class="ff-card free">
+          <h2>Unassigned ({{ d.unassigned.length }})</h2>
+          @for (j of d.unassigned; track j.id) {
+            <div class="ff-card ff-split">
+              <a [routerLink]="['/office/jobs', j.id]"
+                >{{ j.windowStart }}–{{ j.windowEnd }} · {{ j.title }}</a
+              ><a mat-flat-button [routerLink]="['/office/jobs', j.id]" [queryParams]="{ assign: true }"
+                >Assign</a
+              >
+            </div>
+          } @empty {
+            <p>All jobs assigned</p>
+          }
+        </section>
+        <div class="ff-columns">
+          @for (w of d.staff; track w.userId) {
+            <section class="ff-card">
+              <div class="ff-split">
+                <h2>{{ w.fullName }}</h2>
+                <span class="ff-chip" [class.ff-status-completed]="w.isOnDuty">{{
+                  w.isOnDuty ? 'On duty' : 'Off duty'
+                }}</span>
+              </div>
+              @for (j of w.jobs; track j.id) {
+                <a class="slot" [routerLink]="['/office/jobs', j.id]"
+                  ><strong>{{ j.windowStart }}–{{ j.windowEnd }}</strong
+                  >{{ j.title }}<ff-status-chip [status]="j.status"
+                /></a>
+              } @empty {
+                <p class="ff-muted">No visits</p>
+              }
+            </section>
+          }
+        </div>
+      </div>
+    }
+    @if (days(); as w) {
+      <div class="ff-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Field staff</th>
+              @for (d of w.days; track d) {
+                <th>{{ date(d).slice(0, -5) }}</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (r of rows(); track r.id) {
+              <tr [class.free]="!r.id">
+                <th>{{ r.name }}</th>
+                @for (d of w.days; track d) {
+                  <td>
+                    @for (j of r.cells[d]; track j.id) {
+                      <a class="slot" [routerLink]="['/office/jobs', j.id]"
+                        >{{ j.title }}<ff-status-chip [status]="j.status"
+                      /></a>
+                    }
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </ff-state>
+</div>

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.angular/
+bin/
+obj/
+*.user
+.vs/
+.idea/
+.vscode/
+appsettings.Local.json
+backend/FieldFlow.API/storage/jobs/
+.DS_Store

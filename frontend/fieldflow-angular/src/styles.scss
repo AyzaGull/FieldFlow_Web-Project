@@ -1,0 +1,225 @@
+@use '@angular/material' as mat;
+@use '@fontsource-variable/inter';
+@use './styles/tokens';
+@use './styles/components';
+
+/* ---- Angular Material theme: Material 3, azure primary. One theme for the whole app. ---- */
+html {
+  color-scheme: light;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: (
+        plain-family: "'Inter Variable', system-ui, sans-serif",
+        brand-family: "'Inter Variable', system-ui, sans-serif",
+      ),
+      density: 0,
+    )
+  );
+}
+
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family:
+    'Inter Variable',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ff-text);
+  background: var(--ff-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  letter-spacing: -0.04em;
+}
+h2 {
+  font-size: 1.2rem;
+}
+h3 {
+  font-size: 1rem;
+}
+a {
+  color: var(--ff-primary);
+  text-underline-offset: 3px;
+}
+label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  min-width: 0;
+}
+input:not([type='checkbox']),
+textarea,
+select {
+  border: 1px solid var(--ff-border-strong);
+  border-radius: var(--ff-radius-sm);
+  background: var(--ff-surface);
+  color: var(--ff-text);
+  min-width: 0;
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  padding: 10px 12px;
+  min-height: 46px;
+}
+input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--ff-primary);
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--ff-primary);
+}
+[role='alert'],
+.danger {
+  color: var(--ff-danger);
+}
+.ff-split,
+.ff-inline,
+.ff-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ff-split {
+  justify-content: space-between;
+}
+.ff-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.ff-columns > *,
+.ff-stack > *,
+.ff-page {
+  min-width: 0;
+}
+.ff-stack {
+  overflow-wrap: anywhere;
+}
+.ff-editor {
+  max-width: 840px;
+  margin: auto;
+}
+.ff-editor .ff-form-grid {
+  row-gap: 16px;
+}
+.ff-entry {
+  display: block;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--ff-border);
+  text-decoration: none;
+}
+.ff-entry:last-child {
+  border: 0;
+}
+.ff-entry:hover strong {
+  text-decoration: underline;
+}
+.ff-note {
+  padding: 14px 16px;
+  border-radius: var(--ff-radius-sm);
+  background: var(--ff-status-started-bg);
+  color: var(--ff-status-started);
+}
+.ff-kicker {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  font-weight: 700;
+  color: var(--ff-primary);
+}
+.ff-field button,
+.ff-field .ff-action {
+  min-height: 48px;
+  font-size: 1rem;
+}
+.ff-field .ff-main {
+  width: 100%;
+  min-height: 56px;
+}
+.ff-field label,
+.ff-field .ff-chip,
+.ff-field small {
+  font-size: 1rem;
+}
+dialog {
+  border: 1px solid var(--ff-border);
+  border-radius: var(--ff-radius);
+  padding: 24px;
+  width: min(440px, 94vw);
+  color: var(--ff-text);
+}
+dialog::backdrop {
+  background: color-mix(in srgb, var(--ff-nav-bg) 45%, transparent);
+}
+.password input {
+  padding-right: 52px;
+}
+.ff-toolbar label {
+  max-width: 100%;
+}
+.ff-field .ff-fs-main > router-outlet + * {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.ff-field .leaflet-container {
+  isolation: isolate;
+}
+.ff-field .ff-fs-top,
+.ff-field .ff-fs-bottom {
+  z-index: 10;
+}
+.ff-field .ff-fs-main {
+  isolation: isolate;
+}
+.ff-card .ff-entry .ff-muted {
+  font-size: 0.92rem;
+  margin-top: 4px;
+}
+.ff-status-created,
+.ff-status-completed {
+  padding-inline: 10px;
+}
+@media (max-width: 540px) {
+  .ff-toolbar label:not(.ff-check) {
+    width: 100%;
+  }
+  .ff-card {
+    padding: 16px;
+  }
+  .ff-inline input[type='date'] {
+    max-width: 100%;
+  }
+}

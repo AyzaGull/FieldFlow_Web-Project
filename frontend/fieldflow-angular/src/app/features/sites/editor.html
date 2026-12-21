@@ -1,0 +1,57 @@
+<div class="ff-editor ff-stack">
+  <a routerLink="/office/sites">← Sites</a>
+  <h1>{{ id ? 'Edit' : 'Add' }} site</h1>
+  <ff-state [loading]="loading()" [error]="error()" (retry)="reload()"
+    ><form class="ff-stack ff-card" [formGroup]="form" (ngSubmit)="submit()">
+      <div class="ff-form-grid">
+        <label
+          >Customer *<select formControlName="customerId">
+            <option [ngValue]="0">Choose customer</option>
+            @for (item of customers(); track item.id) {
+              <option [ngValue]="item.id">{{ item.name }}</option>
+            }
+          </select>
+          @if (form.controls.customerId.invalid && form.controls.customerId.touched) {
+            <small role="alert">{{ describe(form.controls.customerId) }}</small>
+          }</label
+        ><ff-input [group]="form" name="name" label="Site name *" type="text" /><ff-input
+          [group]="form"
+          name="addressLine"
+          label="Address *"
+          type="text"
+        /><ff-input [group]="form" name="city" label="City *" type="text" /><ff-input
+          [group]="form"
+          name="postalCode"
+          label="Postal code"
+          type="text"
+        /><ff-input [group]="form" name="contactName" label="Site contact" type="text" /><ff-input
+          [group]="form"
+          name="contactPhone"
+          label="Contact phone"
+          type="tel"
+        /><ff-input [group]="form" name="accessNotes" label="Access notes" type="textarea" /><ff-input
+          [group]="form"
+          name="latitude"
+          label="Latitude *"
+          type="number"
+        /><ff-input [group]="form" name="longitude" label="Longitude *" type="number" />
+        <div class="ff-span-2 ff-stack">
+          <p>Click the map to set the location.</p>
+          <ff-map
+            height="300px"
+            [markers]="markers()"
+            [pickable]="true"
+            (picked)="form.patchValue({ latitude: $event.lat, longitude: $event.lng })"
+          />
+        </div>
+      </div>
+      @if (banner()) {
+        <p role="alert">{{ banner() }}</p>
+      }
+      <div class="ff-form-actions">
+        <a mat-button routerLink="/office/sites">Cancel</a
+        ><button mat-flat-button [disabled]="saving()">Save site</button>
+      </div>
+    </form></ff-state
+  >
+</div>

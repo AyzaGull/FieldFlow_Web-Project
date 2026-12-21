@@ -1,0 +1,68 @@
+<div class="ff-editor ff-stack">
+  <a routerLink="/office/jobs">← Jobs</a>
+  <h1>{{ id ? 'Edit' : 'Add' }} job</h1>
+  <ff-state [loading]="loading()" [error]="error()" (retry)="reload()"
+    ><form class="ff-stack ff-card" [formGroup]="form" (ngSubmit)="submit()">
+      <div class="ff-form-grid">
+        <ff-input [group]="form" name="title" label="Job title *" type="text" /><label
+          >Priority<select formControlName="priority">
+            @for (item of priorities; track item) {
+              <option [ngValue]="item">{{ item }}</option>
+            }
+          </select>
+          @if (form.controls.priority.invalid && form.controls.priority.touched) {
+            <small role="alert">{{ describe(form.controls.priority) }}</small>
+          }</label
+        ><label
+          >Customer *<select formControlName="customerId">
+            <option [ngValue]="0">Choose customer</option>
+            @for (item of customers(); track item.id) {
+              <option [ngValue]="item.id">{{ item.name }}</option>
+            }
+          </select>
+          @if (form.controls.customerId.invalid && form.controls.customerId.touched) {
+            <small role="alert">{{ describe(form.controls.customerId) }}</small>
+          }</label
+        ><label
+          >Site *<select formControlName="siteId">
+            <option [ngValue]="0">Choose site</option>
+            @for (item of sites(); track item.id) {
+              <option [ngValue]="item.id">{{ item.name }}</option>
+            }
+          </select>
+          @if (form.controls.siteId.invalid && form.controls.siteId.touched) {
+            <small role="alert">{{ describe(form.controls.siteId) }}</small>
+          }</label
+        ><ff-input [group]="form" name="jobDate" label="Visit date *" type="date" />
+        @if (!id) {
+          <label
+            >Assigned to<select formControlName="assignedUserId">
+              <option [ngValue]="null">Unassigned</option>
+              @for (item of staff(); track item.id) {
+                <option [ngValue]="item.id">{{ item.fullName }}</option>
+              }
+            </select>
+            @if (form.controls.assignedUserId.invalid && form.controls.assignedUserId.touched) {
+              <small role="alert">{{ describe(form.controls.assignedUserId) }}</small>
+            }
+          </label>
+        } @else {
+          <p>Assigned to {{ owner() || 'nobody' }}. Change this on the job page.</p>
+        }
+        <ff-input [group]="form" name="windowStart" label="Window start *" type="time" /><ff-input
+          [group]="form"
+          name="windowEnd"
+          label="Window end *"
+          type="time"
+        /><ff-input [group]="form" name="description" label="Instructions" type="textarea" />
+      </div>
+      @if (banner()) {
+        <p role="alert">{{ banner() }}</p>
+      }
+      <div class="ff-form-actions">
+        <a mat-button routerLink="/office/jobs">Cancel</a
+        ><button mat-flat-button [disabled]="saving()">Save job</button>
+      </div>
+    </form></ff-state
+  >
+</div>

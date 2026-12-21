@@ -1,0 +1,73 @@
+/* Shared look & feel classes (DESIGN_GUIDE.md sections 3-8). FROZEN. */
+
+/* ---------- layout ---------- */
+.ff-page { max-width: 1200px; margin: 0 auto; }
+.ff-card { background: var(--ff-surface); border: 1px solid var(--ff-border); border-radius: var(--ff-radius); box-shadow: var(--ff-shadow-sm); padding: 20px; }
+.ff-card > h2:first-child, .ff-card-title { margin: 0 0 12px; font-size: 1.05rem; font-weight: 650; }
+.ff-stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.ff-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+.ff-toolbar .ff-grow { flex: 1 1 240px; }
+.ff-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ff-actions-end { justify-content: flex-end; }
+.ff-muted { color: var(--ff-text-muted); }
+.ff-stack { display: flex; flex-direction: column; gap: 16px; }
+
+/* ---------- forms: single column on phones, two columns on desktop ---------- */
+.ff-form-grid { display: grid; grid-template-columns: 1fr; gap: 0 16px; }
+@media (min-width: 720px) { .ff-form-grid { grid-template-columns: 1fr 1fr; } .ff-span-2 { grid-column: span 2; } }
+.ff-form-grid mat-form-field, .ff-form mat-form-field { width: 100%; }
+.ff-form-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+
+/* ---------- tables ---------- */
+.ff-table-wrap { overflow-x: auto; background: var(--ff-surface); border: 1px solid var(--ff-border); border-radius: var(--ff-radius); }
+.ff-table-wrap table { width: 100%; }
+.ff-table-wrap th.mat-mdc-header-cell { font-weight: 600; color: var(--ff-text-muted); background: #f8fafc; }
+.ff-table-wrap tr.mat-mdc-row:hover { background: #f8fafc; }
+.ff-row-link { cursor: pointer; }
+
+/* ---------- status + priority chips ---------- */
+.ff-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px 2px 6px; border-radius: 999px; font-size: 0.8125rem; font-weight: 600; line-height: 1.6; white-space: nowrap; }
+.ff-chip mat-icon, .ff-chip .mat-icon { font-size: 16px; width: 16px; height: 16px; }
+.ff-status-created   { color: var(--ff-status-created);   background: var(--ff-status-created-bg); }
+.ff-status-assigned  { color: var(--ff-status-assigned);  background: var(--ff-status-assigned-bg); }
+.ff-status-started   { color: var(--ff-status-started);   background: var(--ff-status-started-bg); }
+.ff-status-completed { color: var(--ff-status-completed); background: var(--ff-status-completed-bg); }
+.ff-status-failed    { color: var(--ff-status-failed);    background: var(--ff-status-failed-bg); }
+.ff-priority-low     { color: var(--ff-priority-low);     background: var(--ff-priority-low-bg); }
+.ff-priority-normal  { color: var(--ff-priority-normal);  background: var(--ff-priority-normal-bg); }
+.ff-priority-high    { color: var(--ff-priority-high);    background: var(--ff-priority-high-bg); }
+.ff-priority-urgent  { color: var(--ff-priority-urgent);  background: var(--ff-priority-urgent-bg); }
+.ff-overdue-flag { color: var(--ff-danger); font-weight: 600; }
+
+/* ---------- buttons ---------- */
+.ff-danger.mat-mdc-unelevated-button:not(:disabled) { --mat-button-filled-container-color: var(--ff-danger); --mat-button-filled-label-text-color: #fff; }
+.ff-danger-text.mat-mdc-button:not(:disabled) { --mat-button-text-label-text-color: var(--ff-danger); }
+
+/* ---------- notifications ---------- */
+.ff-snack-success .mdc-snackbar__surface { background: #1b6b3a !important; }
+.ff-snack-error   .mdc-snackbar__surface { background: #a4262c !important; }
+.ff-snack-info    .mdc-snackbar__surface { background: #0f2a4a !important; }
+.ff-snack-success, .ff-snack-error, .ff-snack-info { --mat-snack-bar-button-color: #fff; --mat-snack-bar-supporting-text-color: #fff; }
+
+/* ---------- map markers (Leaflet divIcons, see MapComponent) ---------- */
+.ff-marker-wrap { background: none; border: 0; }
+.ff-marker { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50% 50% 50% 4px; transform: rotate(-45deg);
+  color: #fff; font-size: 12px; font-weight: 700; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); }
+.ff-marker { background: var(--ff-primary); }
+.ff-marker-success { background: #1b6b3a; } .ff-marker-warning { background: #b45309; }
+.ff-marker-danger { background: #b3261e; } .ff-marker-muted { background: #6b7482; }
+.ff-marker-wrap .ff-marker { }
+.ff-marker > * { transform: rotate(45deg); }
+
+/* ---------- FIELD (phone) mode: wrap the field pages in class "ff-field" ---------- */
+.ff-field { font-size: 17px; }
+.ff-field .mat-mdc-button-base, .ff-field .mdc-button { min-height: var(--ff-touch); }
+.ff-field .mat-mdc-button-base { font-size: 1rem; }
+.ff-field .ff-big-button { width: 100%; min-height: 56px; font-size: 1.05rem; }
+.ff-field .mat-mdc-form-field { width: 100%; }
+.ff-field .ff-job-card { display: block; background: var(--ff-surface); border: 1px solid var(--ff-border); border-radius: var(--ff-radius); padding: 16px; box-shadow: var(--ff-shadow-sm); text-decoration: none; color: inherit; }
+
+/* ---------- accessibility ---------- */
+:focus-visible { outline: 3px solid #6fb1ff; outline-offset: 2px; }
+.ff-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }

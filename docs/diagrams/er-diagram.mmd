@@ -1,0 +1,106 @@
+erDiagram
+    users ||--o{ jobs : "assigned_user_id"
+    users ||--o{ jobs : "created_by_user_id"
+    users ||--o{ job_status_history : "changed_by_user_id"
+    users ||--o{ job_reports : "submitted_by_user_id"
+    users ||--o{ duty_sessions : "user_id"
+    users ||--o{ location_pings : "user_id"
+    customers ||--o{ sites : "customer_id (RESTRICT)"
+    sites ||--o{ jobs : "site_id (RESTRICT)"
+    jobs ||--o{ job_status_history : "job_id (CASCADE)"
+    jobs ||--o| job_reports : "job_id UNIQUE"
+    job_reports ||--|{ report_files : "report_id (CASCADE)"
+    duty_sessions ||--o{ location_pings : "duty_session_id (CASCADE)"
+
+    users {
+        int id PK
+        varchar full_name
+        varchar email UK
+        varchar password_hash
+        varchar role "Administrator|Planner|FieldStaff"
+        varchar phone
+        tinyint is_active
+        datetime last_login_at
+    }
+    customers {
+        int id PK
+        varchar name UK
+        varchar contact_name
+        varchar email
+        varchar phone
+        varchar notes
+    }
+    sites {
+        int id PK
+        int customer_id FK
+        varchar name "UK with customer_id"
+        varchar address_line
+        varchar city
+        varchar postal_code
+        decimal latitude
+        decimal longitude
+        varchar contact_name
+        varchar contact_phone
+        varchar access_notes
+    }
+    jobs {
+        int id PK
+        varchar title
+        varchar description
+        int site_id FK
+        date job_date
+        time window_start
+        time window_end
+        varchar priority "Low|Normal|High|Urgent"
+        varchar status "Created|Assigned|Started|Completed|Failed"
+        int assigned_user_id FK
+        varchar failure_reason
+        datetime started_at
+        datetime finished_at
+        int row_version
+        int created_by_user_id FK
+    }
+    job_status_history {
+        bigint id PK
+        int job_id FK
+        varchar old_status
+        varchar new_status
+        int changed_by_user_id FK
+        int assigned_user_id FK
+        varchar note
+        datetime changed_at
+    }
+    job_reports {
+        int id PK
+        int job_id FK "UNIQUE"
+        varchar notes
+        int submitted_by_user_id FK
+        char client_submission_id UK
+        datetime submitted_at
+    }
+    report_files {
+        int id PK
+        int report_id FK
+        varchar kind "Photo|Signature"
+        varchar stored_path
+        varchar original_name
+        varchar content_type
+        int size_bytes
+    }
+    duty_sessions {
+        int id PK
+        int user_id FK
+        datetime started_at
+        datetime ended_at
+        varchar end_reason
+        int open_user_id "generated, UNIQUE"
+    }
+    location_pings {
+        bigint id PK
+        int duty_session_id FK
+        int user_id FK
+        decimal latitude
+        decimal longitude
+        decimal accuracy_m
+        datetime recorded_at
+    }
